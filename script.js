@@ -743,7 +743,7 @@ function notify(s){
     if(!document.hidden&&!dndNow())banner(x.doc.id,c,men);
     if(mu)return;
     if(!dndNow()){if(S.sound)beep();if(S.vib&&navigator.vibrate)navigator.vibrate(60)}
-    if(document.hidden&&S.notif&&window.Notification&&Notification.permission==="granted"){try{const n=(cache[c.lastFrom]||{}).name||c.title||"MAQW",o={body:c.last,icon:"icons/icon-192.png?v=4",badge:"icons/favicon-64.png?v=4",tag:"maqw-"+x.doc.id,silent:dndNow()};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(n,o)).catch(()=>{try{new Notification(n,o)}catch{}});else new Notification(n,o)}catch{}}
+    if(document.hidden&&S.notif&&window.Notification&&Notification.permission==="granted"){try{const n=(cache[c.lastFrom]||{}).name||c.title||"MAQW",o={body:c.last,icon:"icons/icon-192.png?v=5",badge:"icons/favicon-64.png?v=5",tag:"maqw-"+x.doc.id,silent:dndNow()};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(n,o)).catch(()=>{try{new Notification(n,o)}catch{}});else new Notification(n,o)}catch{}}
   });
   initial=false;
 }
@@ -2145,9 +2145,7 @@ function qrCanvas(text,px){
 function qrLogo(cv){
   const W=cv.width,sz=Math.round(W*.11),X=Math.round((W-sz)/2),x=cv.getContext("2d"),p=Math.round(sz*.12);
   x.fillStyle="#fff";x.beginPath();rrPath(x,X-p,X-p,sz+p*2,sz+p*2,sz*.28);x.fill();
-  x.save();x.translate(X+sz*.12,X+sz*.12);x.scale(sz*.76/1062,sz*.76/1087);x.fillStyle="#0b0614";
-  document.querySelectorAll("#mqlogo path").forEach(pa=>x.fill(new Path2D(pa.getAttribute("d")),"evenodd"));x.restore();
-  return Promise.resolve();
+  return new Promise(done=>{const im=new Image();im.onload=()=>{x.drawImage(im,X,X,sz,sz);done()};im.onerror=()=>done();im.src="icons/icon-192.png?v=5"});
 }
 async function openQR(){
   closeOv();const url=location.origin+location.pathname+"#u="+prof.username,cv=qrCanvas(url,620);
@@ -3004,7 +3002,7 @@ function remTick(){
   const l=Lx.rem||[],now=Date.now(),due=l.filter(x=>x.at<=now);if(!due.length||!uid)return;
   Lx.rem=l.filter(x=>x.at>now);saveL();
   due.forEach(x=>{
-    try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Напоминание",{body:x.tx,icon:"icons/icon-192.png"})}catch{}
+    try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Напоминание",{body:x.tx,icon:"icons/icon-192.png?v=5"})}catch{}
     navigator.vibrate&&navigator.vibrate([200,100,200]);
     uiConfirm(x.tx||"Сообщение",{title:"Напоминание",ok:"Открыть чат",cancel:"Закрыть"}).then(ok=>{if(ok)openMsgLink(x.cid,x.mid)});
   });
@@ -3880,7 +3878,7 @@ function actRow(s,t,f,d){const r=h("div","srow btnr"+(d?" dng":"")),k=t.includes
 function pgLook(){page("Оформление",b=>{
   b.append(h("div","st sti","Тема"));
   const g=h("div","tgrid");
-  THEMES.forEach(([id,n])=>{const c=h("button","tcard"+(S.theme===id?" on":""));c.dataset.theme=id;c.append(h("i","b1"),h("i","b2"),h("span","",n));c.onclick=()=>{S.theme=id;saveS();g.querySelectorAll(".tcard").forEach(x=>x.classList.toggle("on",x===c))};g.append(c)});
+  THEMES.forEach(([id,n])=>{const c=h("button","tcard"+(S.theme===id?" on":""));c.dataset.theme=id;c.append(h("i","b1"),h("i","b2"),h("span","",n));c.onclick=()=>{S.theme=id;saveS();b.querySelectorAll(".tcard").forEach(x=>x.classList.toggle("on",x===c))};g.append(c)});
   b.append(g);
   premThemes(b);
   const s=secBox(b,"Эффекты");swRow(s,"blur","Жидкое стекло","Выключи, если телефон тормозит");swRow(s,"anim","Анимации");swRow(s,"snow","Снег","Идёт по всему мессенджеру и не мешает нажатиям");
