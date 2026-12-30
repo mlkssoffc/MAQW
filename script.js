@@ -743,7 +743,7 @@ function notify(s){
     if(!document.hidden&&!dndNow())banner(x.doc.id,c,men);
     if(mu)return;
     if(!dndNow()){if(S.sound)beep();if(S.vib&&navigator.vibrate)navigator.vibrate(60)}
-    if(document.hidden&&S.notif&&window.Notification&&Notification.permission==="granted"){try{const n=(cache[c.lastFrom]||{}).name||c.title||"MAQW",o={body:c.last,icon:"icons/icon-192.png?v=5",badge:"icons/favicon-64.png?v=5",tag:"maqw-"+x.doc.id,silent:dndNow()};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(n,o)).catch(()=>{try{new Notification(n,o)}catch{}});else new Notification(n,o)}catch{}}
+    if(document.hidden&&S.notif&&window.Notification&&Notification.permission==="granted"){try{const n=(cache[c.lastFrom]||{}).name||c.title||"MAQW",o={body:c.last,icon:"icons/icon-192.png?v=6",badge:"icons/favicon-64.png?v=6",tag:"maqw-"+x.doc.id,silent:dndNow()};if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification(n,o)).catch(()=>{try{new Notification(n,o)}catch{}});else new Notification(n,o)}catch{}}
   });
   initial=false;
 }
@@ -2145,7 +2145,10 @@ function qrCanvas(text,px){
 function qrLogo(cv){
   const W=cv.width,sz=Math.round(W*.11),X=Math.round((W-sz)/2),x=cv.getContext("2d"),p=Math.round(sz*.12);
   x.fillStyle="#fff";x.beginPath();rrPath(x,X-p,X-p,sz+p*2,sz+p*2,sz*.28);x.fill();
-  return new Promise(done=>{const im=new Image();im.onload=()=>{x.drawImage(im,X,X,sz,sz);done()};im.onerror=()=>done();im.src="icons/icon-192.png?v=5"});
+  x.save();x.translate(X+sz*.12,X+sz*.12);x.scale(sz*.6/1062,sz*.6/1087);x.translate(230,230);x.fillStyle="#0b0614";
+  document.querySelectorAll("#mqlogo path").forEach(pa=>x.fill(new Path2D(pa.getAttribute("d")),"evenodd"));
+  const hat=document.querySelector("#mqlogo image");
+  return new Promise(done=>{const im=new Image(),end=()=>{x.restore();done()};im.onload=()=>{x.drawImage(im,-219,-228,798,595);end()};im.onerror=end;im.src=hat.getAttribute("href")});
 }
 async function openQR(){
   closeOv();const url=location.origin+location.pathname+"#u="+prof.username,cv=qrCanvas(url,620);
@@ -3002,7 +3005,7 @@ function remTick(){
   const l=Lx.rem||[],now=Date.now(),due=l.filter(x=>x.at<=now);if(!due.length||!uid)return;
   Lx.rem=l.filter(x=>x.at>now);saveL();
   due.forEach(x=>{
-    try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Напоминание",{body:x.tx,icon:"icons/icon-192.png?v=5"})}catch{}
+    try{if(document.hidden&&window.Notification&&Notification.permission==="granted")new Notification("Напоминание",{body:x.tx,icon:"icons/icon-192.png?v=6"})}catch{}
     navigator.vibrate&&navigator.vibrate([200,100,200]);
     uiConfirm(x.tx||"Сообщение",{title:"Напоминание",ok:"Открыть чат",cancel:"Закрыть"}).then(ok=>{if(ok)openMsgLink(x.cid,x.mid)});
   });
@@ -3974,7 +3977,7 @@ box.append(tabs,list,h("p","sub hint","Показаны только сообщ�
 function pgAbout(){page("О MAQW",b=>{
   const w=h("div","abx"),hero=h("div","abg ab-hero"),lens=h("button","ab-lens");
   lens.setAttribute("aria-label","Логотип MAQW");
-  lens.innerHTML='<svg class="mqs" viewBox="0 0 1062 1087"><use href="#mqlogo"/></svg>';
+  lens.innerHTML='<svg class="mqs" viewBox="-230 -245 1422 1345"><use href="#mqlogo"/></svg>';
   lens.onclick=()=>{hero.classList.remove("go");void hero.offsetWidth;hero.classList.add("go")};
   hero.append(lens,h("h3","ab-name","MAQW"),h("span","ab-ver","Версия 5"),h("p","ab-sub","Мессенджер для общения в личных чатах, группах и каналах"));
   w.append(hero,h("h3","ab-title","Что нового?"));

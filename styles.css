@@ -1711,5 +1711,12 @@ html body #cx#cx .cx-p.cx-p.hascr>div.crp{border-bottom:1px solid rgba(196,181,2
 #cx .cx-p>.rxp .rxe svg{width:27px;height:27px}
 
 /* новогодний логотип */
-.mqs{padding:0!important;background:#fff!important;filter:none!important;overflow:hidden}
-.sp-logo{width:196px;height:196px;border-radius:50%;overflow:hidden}
+.mqs{padding:5%}
+.ab-lens{padding:6px}
+.ab-lens .mqs{fill:#0b0614;border-radius:32px;padding:3%}
+.sp-logo .deco{opacity:0;animation:decoIn .7s ease 1.5s forwards}
+.sp-logo .deco *{stroke-dasharray:none}
+@keyframes decoIn{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
+.noanim .sp-logo .deco{opacity:1}
+.logo.img .mqs{padding:6px}
+.lk-logo .mqs{padding:9px}

@@ -1,13 +1,13 @@
 /* MAQW service worker: оболочка приложения работает офлайн, обновляется сама */
-const VER = "maqw-v11";
+const VER = "maqw-v12";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./icons/icon-192.png?v=5",
-  "./icons/icon-512.png?v=5",
-  "./icons/apple-touch-icon.png?v=5",
-  "./icons/favicon-32.png?v=5"
+  "./icons/icon-192.png?v=6",
+  "./icons/icon-512.png?v=6",
+  "./icons/apple-touch-icon.png?v=6",
+  "./icons/favicon-32.png?v=6"
 ];
 
 self.addEventListener("install", e => {
