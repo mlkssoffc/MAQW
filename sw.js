@@ -1,11 +1,11 @@
 /* MAQW service worker: оболочка приложения работает офлайн, обновляется сама */
-const VER = "maqw-v14";
+const VER = "maqw-v15";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./styles.css?v=8",
-  "./script.js?v=8",
+  "./styles.css?v=9",
+  "./script.js?v=9",
   "./icons/icon-192.png?v=6",
   "./icons/icon-512.png?v=6",
   "./icons/apple-touch-icon.png?v=6",
