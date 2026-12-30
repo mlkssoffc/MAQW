@@ -3977,7 +3977,7 @@ box.append(tabs,list,h("p","sub hint","Показаны только сообщ�
 function pgAbout(){page("О MAQW",b=>{
   const w=h("div","abx"),hero=h("div","abg ab-hero"),lens=h("button","ab-lens");
   lens.setAttribute("aria-label","Логотип MAQW");
-  lens.innerHTML='<svg class="mqs" viewBox="-230 -245 1422 1345"><use href="#mqlogo"/></svg>';
+  lens.innerHTML='<svg class="mqs" viewBox="-280 -280 1600 1600"><use href="#mqlogo"/></svg>';
   lens.onclick=()=>{hero.classList.remove("go");void hero.offsetWidth;hero.classList.add("go")};
   hero.append(lens,h("h3","ab-name","MAQW"),h("span","ab-ver","Версия 5"),h("p","ab-sub","Мессенджер для общения в личных чатах, группах и каналах"));
   w.append(hero,h("h3","ab-title","Что нового?"));
